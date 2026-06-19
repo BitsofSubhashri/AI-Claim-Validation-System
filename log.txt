@@ -1,0 +1,93 @@
+  AI Claim Validation System - Development Transcript
+
+Project Objective:
+Build an automated claim validation pipeline that processes customer claims, analyzes supporting images, evaluates evidence, assesses risk, and generates claim decisions.
+
+Development Steps:
+
+1. Environment Setup
+- Cloned and explored the project repository.
+- Installed required Python dependencies.
+- Configured Gemini API access through environment variables.
+
+2. Data Loading
+- Implemented loading of:
+  - claims.csv
+  - user_history.csv
+  - evidence_requirements.csv
+- Validated input schema and CSV parsing.
+
+3. Claim Extraction Agent
+- Built claim_extractor.py.
+- Used Gemini LLM to extract:
+  - issue_type
+  - object_part
+- Added validation against predefined allowed values.
+- Added fallback handling for malformed LLM responses.
+
+4. Image Analysis Agent
+- Built image_analyzer.py.
+- Used Gemini Vision to analyze claim images.
+- Extracted:
+  - visible_issue
+  - visible_part
+  - severity
+  - valid_image
+  - supporting_image_index
+- Added image loading validation.
+- Added JSON response parsing and validation.
+- Added rate-limit handling for Gemini API errors.
+
+5. Evidence Validation Agent
+- Built evidence_checker.py.
+- Compared:
+  - claimed issue vs visible issue
+  - claimed object part vs visible object part
+- Generated evidence_standard_met and explanation fields.
+
+6. Risk Assessment Agent
+- Built risk_engine.py.
+- Evaluated:
+  - image quality risks
+  - historical user risks
+  - manual review indicators
+- Generated ordered risk flags.
+
+7. Decision Engine
+- Built decision_engine.py.
+- Produced final claim outcomes:
+  - supported
+  - contradicted
+  - not_enough_information
+- Generated justification and severity values.
+
+8. Main Processing Pipeline
+- Built main.py.
+- Processing flow:
+  Claim Extraction
+  -> Image Analysis
+  -> Evidence Validation
+  -> Risk Assessment
+  -> Decision Generation
+- Generated output.csv using the required schema.
+
+9. Evaluation
+- Executed evaluation pipeline.
+- Compared generated outputs with sample claims.
+- Reviewed accuracy and prediction behavior.
+- Performed multiple iterations and prompt refinements.
+
+10. Debugging and Improvements
+- Fixed Gemini quota and rate-limit handling.
+- Improved image-analysis prompts.
+- Added validation and fallback logic.
+- Restored original 44-row claims dataset from backup.
+- Verified successful generation of output.csv.
+
+Final Deliverables:
+- Source Code
+- output.csv
+- log.txt
+
+Project Status:
+Completed and submitted.
